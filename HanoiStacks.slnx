@@ -162,3 +162,21 @@ void drawRect(sf::RenderWindow& win, float x, float y, float w, float h, sf::Col
     r.setFillColor(c);
     win.draw(r);
 }
+
+// Draw the base, the 3 rods and the disks inside each stack
+void drawPegs(sf::RenderWindow& win) {
+    drawRect(win, 40, BASE_Y, W - 80, 20, sf::Color(139, 90, 43));
+    for (int p = 0; p < 3; p++) {
+        sf::Color rodColor = (p == selected) ? sf::Color::Yellow : sf::Color(200, 200, 200);
+        drawRect(win, PEG_X[p] - 5, 200, 10, BASE_Y - 200, rodColor);
+
+        for (int i = 0; i < pegs[p].size(); i++) {      // i = 0 is the bottom disk
+            int disk = pegs[p].at(i);
+            float w = 40.0f + disk * 30.0f;
+            float y = BASE_Y - (i + 1) * DISK_H;
+            bool isTop = (i == pegs[p].size() - 1);
+            if (p == selected && isTop) y = 140;          // lift the picked disk
+            drawRect(win, PEG_X[p] - w / 2, y, w, DISK_H - 2, diskColor(disk));
+        }
+    }
+}
