@@ -4,3 +4,27 @@
   </Configurations>
   <Project Path="HanoiStacks/HanoiStacks.vcxproj" Id="b7c1e2a4-3d5f-4a6b-8c9d-0e1f2a3b4c5d" />
 </Solution>
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <fstream>
+
+
+const int STACK_CAPACITY = 10;
+
+class Stack {
+private:
+    int myArray[STACK_CAPACITY];
+    int myTop;                      // index of the top element, -1 = empty
+
+public:
+    Stack() {
+        myTop = -1;
+    }
+
+    bool empty() {
+        return myTop == -1;
+    }
+
+    bool full() {
+        return myTop == STACK_CAPACITY - 1;
+    }
