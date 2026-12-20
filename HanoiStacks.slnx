@@ -180,3 +180,21 @@ void drawPegs(sf::RenderWindow& win) {
         }
     }
 }
+
+
+
+
+
+
+
+void drawInfo(sf::RenderWindow& win) {
+    int best = (1 << diskCount) - 1;
+    drawText(win, "Tower of Hanoi", 330, 15, 36, sf::Color::White);
+    drawText(win, "Moves: " + std::to_string(moves), 40, 80, 24, sf::Color::White);
+    drawText(win, "Best: " + std::to_string(best), 720, 80, 24, sf::Color::White);
+    drawText(win, message, 380, 80, 24, sf::Color::Green);
+    drawText(win, "R = Restart   S = Save   L = Load", 290, 540, 22,
+             sf::Color(180, 180, 180));
+    if (isWon())
+        drawText(win, "YOU WIN!", 360, 120, 48, sf::Color::Yellow);
+}
