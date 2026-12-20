@@ -218,3 +218,24 @@ void handleKey(sf::Keyboard::Key k) {
     if (k == sf::Keyboard::L) { message = loadGame() ? "Loaded" : "No save"; }
     selected = -1;
 }
+
+int main() {
+    sf::RenderWindow win(sf::VideoMode(W, H), "Tower of Hanoi");
+    win.setFramerateLimit(60);
+    font.loadFromFile("C:/Windows/Fonts/arial.ttf");
+    newGame();
+
+    while (win.isOpen()) {
+        sf::Event e;
+        while (win.pollEvent(e)) {
+            if (e.type == sf::Event::Closed) win.close();
+            if (e.type == sf::Event::MouseButtonPressed) handleClick(e.mouseButton.x);
+            if (e.type == sf::Event::KeyPressed) handleKey(e.key.code);
+        }
+        win.clear(sf::Color(30, 30, 40));
+        drawPegs(win);
+        drawInfo(win);
+        win.display();
+    }
+    return 0;
+}
