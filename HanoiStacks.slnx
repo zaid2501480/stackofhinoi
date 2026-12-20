@@ -137,4 +137,8 @@ sf::Font font;
 int selected = -1;              // peg we picked a disk from (-1 = nothing picked)
 std::string message = "";       // small message under the title
 }
-
+sf::Color diskColor(int d) {
+    sf::Color colors[4] = { sf::Color::White, sf::Color::Red,
+                            sf::Color(255, 140, 0), sf::Color::Yellow };
+    return colors[d];
+}
