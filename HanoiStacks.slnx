@@ -88,5 +88,9 @@ bool moveDisk(int from, int to) {
     return true;
 }
  } 
+ bool isWon() {
+    return pegs[1].size() == diskCount || pegs[2].size() == diskCount;
+}
+
 
   
