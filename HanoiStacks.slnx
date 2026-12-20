@@ -212,3 +212,9 @@ void handleClick(int x) {
     }
 
 }
+void handleKey(sf::Keyboard::Key k) {
+    if (k == sf::Keyboard::R) { newGame(); message = ""; }
+    if (k == sf::Keyboard::S) { saveGame(); message = "Saved"; }
+    if (k == sf::Keyboard::L) { message = loadGame() ? "Loaded" : "No save"; }
+    selected = -1;
+}
