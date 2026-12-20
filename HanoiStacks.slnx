@@ -28,3 +28,35 @@ public:
     bool full() {
         return myTop == STACK_CAPACITY - 1;
     }
+
+    void push(int value) {
+        if (!full()) {
+            myTop++;
+            myArray[myTop] = value;
+        }
+    }
+
+    void pop() {
+        if (!empty()) {
+            myTop--;
+        }
+    }
+
+    int top() {
+        if (empty()) return -1;
+        return myArray[myTop];
+    }
+
+    int size() {
+        return myTop + 1;
+    }
+
+    // value at position i (0 = bottom). Used only for drawing and saving.
+    int at(int i) {
+        return myArray[i];
+    }
+
+    void clear() {
+        myTop = -1;
+    }
+};
