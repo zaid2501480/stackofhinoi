@@ -98,6 +98,34 @@ bool moveDisk(int from, int to) {
  bool isWon() {
     return pegs[1].size() == diskCount || pegs[2].size() == diskCount;
 }
+// Save: first line = moves, then one line per peg: size then disks (bottom to top)
+void saveGame() {
+    std::ofstream file("save.txt");
+    file << moves << "\n";
+    for (int p = 0; p < 3; p++) {
+        file << pegs[p].size();
+        for (int i = 0; i < pegs[p].size(); i++)
+            file << " " << pegs[p].at(i);
+        file << "\n";
+    }
+    file.close();
+}
 
+// Load: read the same format back and push the disks into the stacks
+bool loadGame() {
+    std::ifstream file("save.txt");
+    if (!file) return false;          // no save file yet
+    file >> moves;
+    for (int p = 0; p < 3; p++) {
+        pegs[p].clear();
+        int count, disk;
+        file >> count;
+        for (int i = 0; i < count; i++) {
+            file >> disk;
+            pegs[p].push(disk);
+        }
+    }
+    file.close();
+    return true;
+}
 
-  
