@@ -60,16 +60,20 @@ public:
         myTop = -1;
     }
 };
+
 // ======================= PART 2: GAME RULES + FILE =======================
 Stack pegs[3];           // peg 0 (left), peg 1 (middle), peg 2 (right)
 const int diskCount = 3; // always 3 disks
 int moves = 0;           // how many moves the player made
 void newGame() {
-moves = 0;  
+moves = 0; 
+
 for (int i = 0; i < 3; i++)
  pegs[i].clear(); 
+ 
  for (int d = diskCount; d >= 1; d--)  
  pegs[0].push(d); 
+
 
 bool canMove(int from, int to) {
     if (from == to) return false;
@@ -87,7 +91,10 @@ bool moveDisk(int from, int to) {
     moves++;
     return true;
 }
- } 
+ }  
+
+
+
  bool isWon() {
     return pegs[1].size() == diskCount || pegs[2].size() == diskCount;
 }
