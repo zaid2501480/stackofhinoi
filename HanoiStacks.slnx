@@ -149,3 +149,16 @@ int pegFromMouse(int x) {
 }
 
 }
+void drawText(sf::RenderWindow& win, std::string s, float x, float y, int size, sf::Color c) {
+    sf::Text t(s, font, size);
+    t.setPosition(x, y);
+    t.setFillColor(c);
+    win.draw(t);
+}
+
+void drawRect(sf::RenderWindow& win, float x, float y, float w, float h, sf::Color c) {
+    sf::RectangleShape r(sf::Vector2f(w, h));
+    r.setPosition(x, y);
+    r.setFillColor(c);
+    win.draw(r);
+}
