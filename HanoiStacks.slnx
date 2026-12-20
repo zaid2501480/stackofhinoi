@@ -70,6 +70,23 @@ for (int i = 0; i < 3; i++)
  pegs[i].clear(); 
  for (int d = diskCount; d >= 1; d--)  
  pegs[0].push(d); 
+
+bool canMove(int from, int to) {
+    if (from == to) return false;
+    if (pegs[from].empty()) return false;
+    if (pegs[to].empty()) return true;
+    return pegs[from].top() < pegs[to].top();
+}
+
+// Take the top disk from one stack and push it on the other
+bool moveDisk(int from, int to) {
+    if (!canMove(from, to)) return false;
+    int disk = pegs[from].top();
+    pegs[from].pop();
+    pegs[to].push(disk);
+    moves++;
+    return true;
+}
  } 
 
   
