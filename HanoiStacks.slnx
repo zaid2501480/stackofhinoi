@@ -197,4 +197,18 @@ void drawInfo(sf::RenderWindow& win) {
              sf::Color(180, 180, 180));
     if (isWon())
         drawText(win, "YOU WIN!", 360, 120, 48, sf::Color::Yellow);
+
+        
+void handleClick(int x) {
+    if (isWon()) return;
+    int p = pegFromMouse(x);
+    if (selected == -1) {                 // first click: pick a peg
+        if (!pegs[p].empty()) selected = p;
+    }
+    else {                                // second click: try to move
+        if (moveDisk(selected, p)) message = "";
+        else if (p != selected) message = "Not allowed!";
+        selected = -1;
+    }
+
 }
