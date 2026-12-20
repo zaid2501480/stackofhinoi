@@ -127,5 +127,14 @@ bool loadGame() {
     }
     file.close();
     return true;
+
+    const int W = 900, H = 600;
+const float BASE_Y = 480;       // y of the wooden base
+const float DISK_H = 25;        // height of one disk
+const float PEG_X[3] = { 150, 450, 750 };
+
+sf::Font font;
+int selected = -1;              // peg we picked a disk from (-1 = nothing picked)
+std::string message = "";       // small message under the title
 }
 
