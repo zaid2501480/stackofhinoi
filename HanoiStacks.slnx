@@ -141,4 +141,11 @@ sf::Color diskColor(int d) {
     sf::Color colors[4] = { sf::Color::White, sf::Color::Red,
                             sf::Color(255, 140, 0), sf::Color::Yellow };
     return colors[d];
+
+int pegFromMouse(int x) {
+    int p = x / (W / 3);
+    if (p > 2) p = 2;
+    return p;
+}
+
 }
